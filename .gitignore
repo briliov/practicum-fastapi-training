@@ -1,1 +1,23 @@
-.venvg
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Databases and logs
+*.sqlite3
+*.db
+*.log
