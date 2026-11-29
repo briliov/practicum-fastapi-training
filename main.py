@@ -6,10 +6,9 @@ import uvicorn
 app = FastAPI()
 
 
-@app.get('/')
-async def read_root() -> dict[str, str]:
-    """Return a welcome message."""
-    return {'Hello': 'FastAPI'}
+@app.get('/{name}')
+async def greetings(name):
+    return {'Hello': name}
 
 
 if __name__ == '__main__':
