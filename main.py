@@ -7,13 +7,13 @@ app = FastAPI()
 
 
 @app.get('/me')
-async def hello_author():
+async def hello_author() -> dict[str, str]:
     return {'Hello': 'dear author'}
 
 
 @app.get('/{name}')
-async def greetings(name):
-    return {'Hello': name}
+async def greetings(name: str) -> dict[str, str]:
+    return {'Hello': name.capitalize()}
 
 
 if __name__ == '__main__':
