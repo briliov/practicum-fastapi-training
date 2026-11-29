@@ -12,8 +12,16 @@ async def hello_author() -> dict[str, str]:
 
 
 @app.get('/{name}')
-async def greetings(name: str, surname: str, age: int) -> dict[str, str]:
-    return {'Hello': name.capitalize()}
+async def greetings(
+    name: str,
+    surname: str,
+    age: int | None = None,
+) -> dict[str, str]:
+    result = f'{name} {surname}'
+    result = result.title()
+    if age is not None:
+        result += ', ' + str(age)
+    return {'Hello': result}
 
 
 if __name__ == '__main__':
