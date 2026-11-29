@@ -12,7 +12,7 @@ async def hello_author() -> dict[str, str]:
 
 
 @app.get('/{name}')
-async def greetings(name: str) -> dict[str, str]:
+async def greetings(name: str, surname: str, age: int) -> dict[str, str]:
     return {'Hello': name.capitalize()}
 
 
