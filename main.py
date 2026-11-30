@@ -15,12 +15,12 @@ class EducationLevel(StrEnum):
 app = FastAPI()
 
 
-@app.get('/me', tags=['special methods'])
+@app.get('/me', tags=['special methods'], summary='Приветствие автора')
 async def hello_author() -> dict[str, str]:
     return {'Hello': 'dear author'}
 
 
-@app.get('/{name}', tags=['common methods'])
+@app.get('/{name}', tags=['common methods'], summary='Общее приветствие')
 async def greetings(
     name: str,
     surname: str,
