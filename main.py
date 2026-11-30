@@ -28,7 +28,15 @@ async def hello_author() -> dict[str, str]:
     response_description='Полная строка приветствия',
 )
 async def greetings(
-    name: Annotated[str, Path(min_length=2, max_length=20)],
+    name: Annotated[
+        str,
+        Path(
+            min_length=2,
+            max_length=20,
+            title='Полное имя',
+            description='Можно вводить в любом регистре',
+        ),
+    ],
     surname: Annotated[str, Query(min_length=2, max_length=50)],
     age: Annotated[int | None, Query(gt=4, lt=100)] = None,
     is_staff: bool = False,
