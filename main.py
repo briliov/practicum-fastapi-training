@@ -20,7 +20,11 @@ async def hello_author() -> dict[str, str]:
     return {'Hello': 'dear author'}
 
 
-@app.get('/{name}', tags=['common methods'], summary='Общее приветствие')
+@app.get(
+    '/{name}',
+    tags=['common methods'],
+    summary='Общее приветствие',
+)
 async def greetings(
     name: str,
     surname: str,
@@ -28,6 +32,15 @@ async def greetings(
     is_staff: bool = False,
     education_level: EducationLevel | None = None,
 ) -> dict[str, str]:
+    """
+    Приветствие пользователя:
+
+    - **name**: имя
+    - **surname**: фамилия
+    - **age**: возраст (опционально)
+    - **is_staff**: является ли пользователь сотрудником
+    - **education_level**: уровень образования (опционально)
+    """
     result = f'{name} {surname}'
     result = result.title()
     if age is not None:
