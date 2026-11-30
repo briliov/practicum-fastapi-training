@@ -1,7 +1,16 @@
 """Minimal FastAPI web application."""
 
+from enum import StrEnum
+
 from fastapi import FastAPI
 import uvicorn
+
+
+class EducationLevel(StrEnum):
+    SECONDARY = 'Среднее образование'
+    SPECIAL = 'Среднее специальное образование'
+    HIGHER = 'Высшее образование'
+
 
 app = FastAPI()
 
@@ -17,11 +26,15 @@ async def greetings(
     surname: str,
     age: int | None = None,
     is_staff: bool = False,
+    education_level: EducationLevel | None = None,
 ) -> dict[str, str]:
     result = f'{name} {surname}'
     result = result.title()
     if age is not None:
         result += ', ' + str(age)
+    if education_level is not None:
+        result += ', ' + education_level.lower()
+
     if is_staff:
         result += ', сотрудник'
     return {'Hello': result}
