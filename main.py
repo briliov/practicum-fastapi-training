@@ -39,8 +39,10 @@ async def greetings(
     ],
     surname: Annotated[str, Query(min_length=2, max_length=50)],
     age: Annotated[int | None, Query(gt=4, lt=100)] = None,
-    is_staff: bool = False,
-    education_level: EducationLevel | None = None,
+    is_staff: Annotated[bool, Query(alias='is-staff')] = False,
+    education_level: Annotated[
+        EducationLevel | None, Query(alias='education-level')
+    ] = None,
 ) -> dict[str, str]:
     """
     Приветствие пользователя:
