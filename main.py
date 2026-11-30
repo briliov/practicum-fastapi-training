@@ -1,6 +1,7 @@
 """Minimal FastAPI web application."""
 
 from enum import StrEnum
+from typing import Annotated
 
 from fastapi import FastAPI, Path, Query
 import uvicorn
@@ -27,8 +28,8 @@ async def hello_author() -> dict[str, str]:
     response_description='Полная строка приветствия',
 )
 async def greetings(
-    name: str = Path(min_length=2, max_length=20),
-    surname: str = Query(min_length=2, max_length=50),
+    name: Annotated[str, Path(min_length=2, max_length=20)],
+    surname: Annotated[str, Query(min_length=2, max_length=50)],
     age: int | None = None,
     is_staff: bool = False,
     education_level: EducationLevel | None = None,
