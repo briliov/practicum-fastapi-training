@@ -30,7 +30,7 @@ async def hello_author() -> dict[str, str]:
 async def greetings(
     name: Annotated[str, Path(min_length=2, max_length=20)],
     surname: Annotated[str, Query(min_length=2, max_length=50)],
-    age: int | None = None,
+    age: Annotated[int | None, Query(gt=4, lt=100)] = None,
     is_staff: bool = False,
     education_level: EducationLevel | None = None,
 ) -> dict[str, str]:
