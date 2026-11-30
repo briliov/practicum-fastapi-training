@@ -24,6 +24,7 @@ async def hello_author() -> dict[str, str]:
     '/{name}',
     tags=['common methods'],
     summary='Общее приветствие',
+    response_description='Полная строка приветствия',
 )
 async def greetings(
     name: str,
